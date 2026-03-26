@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AgriInnovators</title>
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">🌱AQ-FAS
+      <button id="apiSettingsToggle" title="API Settings" style="margin-left:12px; font-size:14px;">⚙️</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">👋 Namaste! How can I help you with your crops today?</div>
+    </div>
+    <div class="chat-input">
+      <input type="file" id="imageUpload" accept="image/*" hidden>
+      <button class="icon-btn" title="Upload Image" onclick="document.getElementById('imageUpload').click()">📷</button>
+      <button class="icon-btn" title="Voice Input" onclick="startVoice()">🎤</button>
+      <input type="text" id="userInput" placeholder="अपनी समस्या हमें बताएं.......">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+      <!-- API Settings panel (hidden by default) -->
+      <div id="apiSettingsPanel" style="display:none; padding:12px; border-top:1px solid #ddd; background:#fafafa;">
+        <div style="margin-bottom:8px;"><strong>AI API Settings</strong></div>
+        <div>
+          <label>Type: <select id="apiType"><option value="openai">OpenAI (or compatible)</option><option value="custom">Custom Endpoint</option></select></label>
+        </div>
+        <div id="openaiGroup" style="margin-top:8px;">
+          <div><label>API Key: <input id="openaiKey" placeholder="sk-..." style="width:100%;"></label></div>
+          <div style="margin-top:6px;"><label>Model: <input id="openaiModel" value="gpt-3.5-turbo" style="width:100%;"></label></div>
+        </div>
+        <div id="customGroup" style="margin-top:8px; display:none;">
+          <div><label>Endpoint URL: <input id="customUrl" placeholder="https://your-proxy.example.com/generate" style="width:100%;"></label></div>
+          <div style="margin-top:6px;"><label>Method: <input id="customMethod" value="POST" style="width:100%;"></label></div>
+          <div style="margin-top:6px;"><label>Headers (JSON): <textarea id="customHeaders" style="width:100%;height:64px;">{"Content-Type":"application/json"}</textarea></label></div>
+        </div>
+        <div style="margin-top:8px;"><button id="apiSave">Save & Register</button> <span id="apiStatus" style="margin-left:10px;color:#444;"></span></div>
+      </div>
+  </div>
+
+  <script src="chatbot.js"></script>
+  <script src="chatbot-bridge.js"></script>
+  <script src="chatbot-settings.js"></script>
+</body>
+</html>

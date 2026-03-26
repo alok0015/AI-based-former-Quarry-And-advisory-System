@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expert Consultation – AgriInnovators</title>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+  <style>
+    *{
+      margin:0; padding:0; box-sizing:border-box;
+      font-family:"Poppins",sans-serif;
+    }
+    body{
+      background:#eef3ef;
+      padding-top:110px;
+      padding-bottom:70px;
+      transition:0.3s;
+      color:#222;
+    }
+    body.dark{
+      background:#111514;
+      color:#f5f5f5;
+    }
+
+    /*==================== NAVBAR ====================*/
+    .navbar{
+      position:fixed; top:0; width:100%; left:0;
+      background:#27ae60;
+      color:#fff;
+      z-index:1200;
+      box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    }
+    .nav-row{
+      display:flex; justify-content:space-between;
+      padding:8px 20px; align-items:center;
+    }
+    .nav-title{
+      font-size:1.4rem; font-weight:700;
+      display:flex; align-items:center; gap:10px;
+    }
+    .nav-tools-right{
+      display:flex; gap:14px; align-items:center;
+    }
+    .dark-toggle{
+      width:35px; height:35px;
+      border:none; border-radius:8px;
+      cursor:pointer;
+      font-size:18px;
+      background:#fff; color:#27ae60;
+    }
+    body.dark .dark-toggle{
+      background:#222; color:#fff;
+    }
+    .lang-select{
+      padding:4px 8px; border:none;
+      border-radius:8px;
+    }
+    .menu-btn{
+      font-size:22px; cursor:pointer;
+    }
+
+    /* Notifications */
+    .notif-container{ position:relative; cursor:pointer; }
+    .notif-bell{ font-size:20px; }
+    .notif-badge{
+      position:absolute; top:-5px; right:-7px;
+      background:#e74c3c; color:#fff;
+      font-size:11px;
+      padding:2px 6px;
+      border-radius:50%;
+    }
+    .notif-panel{
+      position:absolute; right:0; top:25px;
+      width:260px; background:#fff; color:#333;
+      border-radius:10px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.3);
+      padding:10px; display:none;
+      z-index:2000;
+    }
+    .notif-panel.show{ display:block; }
+    .notif-item{
+      background:#eefcf1;
+      margin-bottom:6px;
+      padding:6px 8px;
+      border-left:4px solid #27ae60;
+      border-radius:6px;
+      font-size:0.8rem;
+    }
+    body.dark .notif-panel{
+      background:#1f2423; color:#fff;
+    }
+    body.dark .notif-item{
+      background:#16201b;
+    }
+
+    /*==================== SIDEBAR ====================*/
+    .sidebar{
+      position:fixed; top:0; right:-260px;
+      width:260px; height:100%;
+      background:#fff;
+      box-shadow:-4px 0 10px rgba(0,0,0,0.3);
+      padding:80px 20px;
+      z-index:1300;
+      transition:0.4s;
+    }
+    .sidebar a{
+      display:block; padding:10px 0;
+      color:#27ae60; font-weight:600;
+      text-decoration:none;
+    }
+    .sidebar a:hover{
+      background:#27ae60;
+      color:#fff; padding-left:10px;
+      border-radius:6px;
+    }
+    #sidebar-backdrop{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,0.4);
+      display:none;
+      z-index:1200;
+    }
+    body.dark .sidebar{
+      background:#1a1f1e;
+    }
+    body.dark .sidebar a{
+      color:#c1f2d0;
+    }
+
+    /*==================== MAIN CONTAINER ====================*/
+    .container{
+      width:90%; max-width:1000px;
+      margin:20px auto;
+      background:#fff;
+      padding:25px;
+      border-radius:16px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.15);
+    }
+    body.dark .container{
+      background:#161b1a; color:#fff;
+    }
+
+    .section-title{
+      font-size:1.6rem;
+      margin-bottom:15px;
+      font-weight:700;
+      color:#27ae60;
+    }
+    body.dark .section-title{
+      color:#6fe29d;
+    }
+
+    /*==================== EXPERT CARDS ====================*/
+    .experts-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap:18px;
+      margin-bottom:25px;
+    }
+    .expert-card{
+      background:#f7f7f7;
+      border-radius:14px;
+      text-align:center;
+      padding:16px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+    .expert-card:hover{
+      transform:translateY(-4px);
+    }
+    body.dark .expert-card{
+      background:#242a29;
+      color:#fff;
+    }
+    .expert-card img{
+      width:90px; height:90px;
+      border-radius:50%; object-fit:cover;
+      margin-bottom:10px;
+    }
+    .expert-name{
+      font-weight:600;
+      margin-bottom:4px;
+    }
+    .expert-speciality{
+      font-size:0.9rem;
+      opacity:0.9;
+    }
+    .expert-experience{
+      font-size:0.8rem;
+      opacity:0.8;
+      margin-bottom:8px;
+    }
+    .expert-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      justify-content:center;
+      margin-top:8px;
+    }
+    .expert-actions button{
+      border:none;
+      padding:6px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:0.8rem;
+      background:#27ae60;
+      color:#fff;
+    }
+    .expert-actions button.secondary{
+      background:#e2f4ea;
+      color:#1f6b3c;
+    }
+    .expert-actions button.secondary:hover{
+      background:#cfead9;
+    }
+    .expert-rating-summary{
+      font-size:0.8rem;
+      margin-top:4px;
+      opacity:0.85;
+    }
+    body.dark .expert-actions button.secondary{
+      background:#26302f; color:#c1f2d0;
+    }
+
+    /*==================== BOOKING FORM ====================*/
+    #bookingFormBox{
+      margin-top:25px;
+      background:#e8f8ef;
+      padding:18px;
+      border-radius:14px;
+      display:none;
+    }
+    body.dark #bookingFormBox{
+      background:#16221f;
+    }
+    #bookingFormBox label{
+      font-size:0.85rem;
+      margin-bottom:4px;
+      display:block;
+    }
+    input,select,textarea{
+      width:100%;
+      padding:10px;
+      margin-bottom:12px;
+      border-radius:10px;
+      border:1px solid #ccc;
+      outline:none;
+      font-size:0.9rem;
+    }
+    textarea{
+      min-height:100px;
+      resize:vertical;
+    }
+    body.dark input, body.dark select, body.dark textarea{
+      background:#202524;
+      color:#f5f5f5;
+      border-color:#444;
+    }
+    .submit-btn{
+      background:#27ae60; color:#fff;
+      padding:10px;
+      border:none;
+      width:100%;
+      border-radius:12px; cursor:pointer;
+      font-size:1rem;
+      margin-top:6px;
+    }
+    .submit-btn:hover{
+      background:#1f8c4c;
+    }
+
+    /*==================== CALL SECTION ====================*/
+    .call-section, .chat-section, .rating-section, .appointment-section{
+      margin-top:30px;
+      background:#f7faf7;
+      padding:18px;
+      border-radius:14px;
+    }
+    body.dark .call-section,
+    body.dark .chat-section,
+    body.dark .rating-section,
+    body.dark .appointment-section{
+      background:#181f1d;
+    }
+
+    .call-card{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .call-avatar{
+      width:80px; height:80px;
+      border-radius:50%;
+      background:#27ae60;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:36px;
+    }
+    .call-info{
+      flex:1;
+      min-width:180px;
+    }
+    .call-info h3{
+      margin-bottom:4px;
+    }
+    .call-info p{
+      font-size:0.9rem;
+      opacity:0.9;
+    }
+    .call-controls{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width:140px;
+    }
+    .call-controls button{
+      border:none;
+      padding:8px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:0.85rem;
+    }
+    .call-start{
+      background:#27ae60; color:#fff;
+    }
+    .call-end{
+      background:#e74c3c; color:#fff;
+    }
+    .call-mute{
+      background:#f0f0f0; color:#333;
+    }
+    body.dark .call-mute{
+      background:#222726; color:#f5f5f5;
+    }
+
+    /*==================== CHAT SECTION ====================*/
+    .chat-card{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .chat-header{
+      font-size:0.9rem;
+      opacity:0.9;
+    }
+    .chat-messages{
+      background:#ffffff;
+      border-radius:10px;
+      padding:10px;
+      max-height:250px;
+      overflow-y:auto;
+    }
+    .chat-message{
+      margin-bottom:8px;
+      font-size:0.85rem;
+    }
+    .chat-message .from{
+      font-weight:600;
+      margin-right:4px;
+    }
+    .chat-message.user .from{
+      color:#27ae60;
+    }
+    .chat-message.expert .from{
+      color:#2980b9;
+    }
+    body.dark .chat-messages{
+      background:#202524;
+    }
+    .chat-input-row{
+      display:flex;
+      gap:8px;
+      margin-top:4px;
+    }
+    .chat-input-row input{
+      flex:1;
+      margin-bottom:0;
+    }
+    .chat-input-row button{
+      border:none;
+      padding:8px 12px;
+      border-radius:10px;
+      background:#27ae60; color:#fff;
+      cursor:pointer;
+      font-size:0.85rem;
+    }
+
+    /*==================== RATING SECTION ====================*/
+    .rating-card{
+      margin-bottom:12px;
+    }
+    .rating-target{
+      font-size:0.9rem;
+      margin-bottom:6px;
+    }
+    .stars-row{
+      display:flex;
+      gap:4px;
+      margin-bottom:8px;
+      font-size:22px;
+      cursor:pointer;
+    }
+    .star{
+      color:#ccc;
+    }
+    .star.selected{
+      color:#f1c40f;
+    }
+    #ratingComment{
+      margin-top:4px;
+    }
+    #reviewsList .review-card{
+      background:#ffffff;
+      border-radius:10px;
+      padding:8px 10px;
+      margin-bottom:8px;
+      font-size:0.85rem;
+    }
+    body.dark #reviewsList .review-card{
+      background:#202524;
+    }
+
+    /*==================== APPOINTMENT SECTION ====================*/
+    .appointment-card{
+      background:#ffffff;
+      border-radius:10px;
+      padding:10px;
+      margin-bottom:10px;
+      font-size:0.9rem;
+    }
+    body.dark .appointment-card{
+      background:#202524;
+    }
+    .appointment-card h3{
+      margin-bottom:4px;
+    }
+    .appointment-meta{
+      font-size:0.8rem;
+      opacity:0.9;
+      margin-bottom:4px;
+    }
+    .status{
+      font-weight:600;
+    }
+    .status.upcoming{ color:#27ae60; }
+    .status.completed{ color:#3498db; }
+    .status.cancelled{ color:#e74c3c; }
+    .appointment-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:6px;
+    }
+    .appointment-actions button{
+      border:none;
+      padding:6px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:0.8rem;
+      background:#e8f5e9;
+    }
+    body.dark .appointment-actions button{
+      background:#26302f; color:#f5f5f5;
+    }
+
+    /* Popup */
+    #popup{
+      position:fixed;
+      top:-300px; left:50%;
+      transform:translateX(-50%);
+      background:#27ae60; color:#fff;
+      padding:15px 25px;
+      border-radius:10px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.4);
+      transition:0.4s;
+      z-index:2000;
+    }
+
+    /* Footer */
+    .footer{
+      position:fixed; bottom:0; left:0;
+      width:100%; background:#27ae60;
+      color:#fff; text-align:center;
+      padding:12px;
+      font-size:0.85rem;
+    }
+
+    @media (max-width: 700px){
+      .call-card{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .call-controls{
+        flex-direction:row;
+        flex-wrap:wrap;
+      }
+    }
+
+    @media (max-width: 600px){
+      .nav-row{
+        padding:6px 12px;
+      }
+      .nav-title{
+        font-size:1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-row">
+      <div class="nav-title">👨‍🌾 Expert Consultation</div>
+      <div>Talk to certified farming experts</div>
+    </div>
+
+    <div class="nav-row">
+      <div style="opacity:0.9; font-size:0.9rem;">📍 Home / Expert Consultation</div>
+      <div class="nav-tools-right">
+
+        <!-- Notification -->
+        <div class="notif-container" id="notifBell">
+          <span class="notif-bell">🔔</span>
+          <span class="notif-badge" id="notifBadge">3</span>
+          <div class="notif-panel" id="notifPanel">
+            <h3>Notifications</h3>
+            <div id="notifList"></div>
+          </div>
+        </div>
+
+        <!-- Language -->
+        <select id="languageSelect" class="lang-select">
+          <option value="en">EN</option>
+          <option value="hi">HI</option>
+          <option value="bn">BN</option>
+          <option value="mr">MR</option>
+          <option value="pa">PA</option>
+        </select>
+
+        <!-- Dark -->
+        <button id="darkToggle" class="dark-toggle">🌙</button>
+
+        <!-- Profile -->
+        <a href="profile.html"
+           style="color:#fff;font-size:20px;text-decoration:none;">👤</a>
+
+        <!-- Logout -->
+        <span id="logoutBtn" style="cursor:pointer;font-size:18px;">⎋</span>
+
+        <!-- Menu -->
+        <span id="menuBtn" class="menu-btn">☰</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <a href="main.html">🏠 Dashboard</a>
+    <a href="chatbot.html">🤖 AI Assistant</a>
+    <a href="market.html">💰 Market Prices</a>
+    <a href="weather.html">🌦 Weather</a>
+    <a href="govd.html">🏛 Govt Schemes</a>
+    <a href="Expert.html">👨‍🌾 Expert Consultation</a>
+  </div>
+  <div id="sidebar-backdrop"></div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+
+    <!-- Experts -->
+    <h2 class="section-title">Available Experts</h2>
+
+    <div class="experts-grid">
+      <div class="expert-card" data-expert="Dr. Rakesh Sharma">
+        <img src="https://i.pravatar.cc/150?img=12" alt="Expert">
+        <div class="expert-name">Dr. Rakesh Sharma</div>
+        <div class="expert-speciality">Agronomy Specialist</div>
+        <div class="expert-experience">Experience: 12 years</div>
+        <div class="expert-rating-summary" id="ratingSummary-Dr. Rakesh Sharma">
+          ⭐ No ratings yet
+        </div>
+        <div class="expert-actions">
+          <button onclick="openBooking('Dr. Rakesh Sharma')">Book</button>
+          <button class="secondary" onclick="startCallForExpert('Dr. Rakesh Sharma')">Voice Call</button>
+          <button class="secondary" onclick="openChat('Dr. Rakesh Sharma')">Live Chat</button>
+          <button class="secondary" onclick="openRating('Dr. Rakesh Sharma')">⭐ Rate</button>
+        </div>
+      </div>
+
+      <div class="expert-card" data-expert="Dr. Meera Patil">
+        <img src="https://i.pravatar.cc/150?img=32" alt="Expert">
+        <div class="expert-name">Dr. Meera Patil</div>
+        <div class="expert-speciality">Soil & Irrigation Expert</div>
+        <div class="expert-experience">Experience: 9 years</div>
+        <div class="expert-rating-summary" id="ratingSummary-Dr. Meera Patil">
+          ⭐ No ratings yet
+        </div>
+        <div class="expert-actions">
+          <button onclick="openBooking('Dr. Meera Patil')">Book</button>
+          <button class="secondary" onclick="startCallForExpert('Dr. Meera Patil')">Voice Call</button>
+          <button class="secondary" onclick="openChat('Dr. Meera Patil')">Live Chat</button>
+          <button class="secondary" onclick="openRating('Dr. Meera Patil')">⭐ Rate</button>
+        </div>
+      </div>
+
+      <div class="expert-card" data-expert="Dr. Arvind Kumar">
+        <img src="https://i.pravatar.cc/150?img=55" alt="Expert">
+        <div class="expert-name">Dr. Arvind Kumar</div>
+        <div class="expert-speciality">Crop Disease Specialist</div>
+        <div class="expert-experience">Experience: 15 years</div>
+        <div class="expert-rating-summary" id="ratingSummary-Dr. Arvind Kumar">
+          ⭐ No ratings yet
+        </div>
+        <div class="expert-actions">
+          <button onclick="openBooking('Dr. Arvind Kumar')">Book</button>
+          <button class="secondary" onclick="startCallForExpert('Dr. Arvind Kumar')">Voice Call</button>
+          <button class="secondary" onclick="openChat('Dr. Arvind Kumar')">Live Chat</button>
+          <button class="secondary" onclick="openRating('Dr. Arvind Kumar')">⭐ Rate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKING FORM -->
+    <div id="bookingFormBox">
+      <h2 class="section-title" style="margin-top:0;">Book Appointment</h2>
+
+      <label>Expert Name</label>
+      <input type="text" id="b_expert" readonly>
+
+      <label>Your Name</label>
+      <input type="text" id="b_name" placeholder="Enter your name">
+
+      <label>Phone Number</label>
+      <input type="text" id="b_phone" placeholder="Enter phone number">
+
+      <label>Preferred Date</label>
+      <input type="date" id="b_date">
+
+      <label>Problem Description</label>
+      <textarea id="b_desc" placeholder="Explain your farming issue..."></textarea>
+
+      <button class="submit-btn" onclick="submitBooking()">Submit</button>
+    </div>
+
+    <!-- VOICE CALL INTERFACE -->
+    <div id="callSection" class="call-section">
+      <h2 class="section-title">Voice Call Interface</h2>
+      <div class="call-card">
+        <div class="call-avatar">📞</div>
+        <div class="call-info">
+          <h3 id="callExpertName">No active call</h3>
+          <p id="callStatus">Select an expert or appointment and start a voice call.</p>
+          <p id="callTimer">00:00</p>
+        </div>
+        <div class="call-controls">
+          <button id="btnCallStart" class="call-start">Start Call</button>
+          <button id="btnCallEnd" class="call-end" disabled>End Call</button>
+          <button id="btnCallMute" class="call-mute" disabled>Mute</button>
+        </div>
+      </div>
+      <p style="font-size:0.8rem; margin-top:8px; opacity:0.8;">
+        This is a UI simulation. Actual audio calling requires backend & WebRTC integration.
+      </p>
+    </div>
+
+    <!-- LIVE CHAT -->
+    <div id="chatSection" class="chat-section">
+      <h2 class="section-title">Live Chat with Expert</h2>
+      <div class="chat-card">
+        <div class="chat-header">
+          Chatting with: <span id="chatExpertName">No expert selected</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div style="font-size:0.85rem; opacity:0.8;">
+            Select an expert and start chatting.
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Type your message...">
+          <button id="chatSendBtn">Send</button>
+        </div>
+      </div>
+      <p style="font-size:0.8rem; margin-top:6px; opacity:0.8;">
+        This chat is stored locally for demo. A real-time system requires WebSocket backend.
+      </p>
+    </div>
+
+    <!-- RATING & REVIEWS -->
+    <div id="ratingSection" class="rating-section">
+      <h2 class="section-title">Expert Rating & Reviews</h2>
+      <div class="rating-card">
+        <div class="rating-target" id="ratingTargetText">
+          Select an expert above to rate and review.
+        </div>
+        <div class="stars-row" id="ratingStars">
+          <span class="star" data-value="1">★</span>
+          <span class="star" data-value="2">★</span>
+          <span class="star" data-value="3">★</span>
+          <span class="star" data-value="4">★</span>
+          <span class="star" data-value="5">★</span>
+        </div>
+        <textarea id="ratingComment" placeholder="Write your feedback (optional)"></textarea>
+        <button class="submit-btn" id="ratingSubmitBtn">Submit Rating</button>
+      </div>
+      <div id="reviewsList"></div>
+    </div>
+
+    <!-- APPOINTMENT MANAGER -->
+    <div id="appointmentManagerSection" class="appointment-section">
+      <h2 class="section-title">Appointment Manager</h2>
+      <div id="appointmentsContainer">
+        <p style="font-size:0.85rem; opacity:0.8;">No appointments yet. Book one above.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- POPUP -->
+  <div id="popup">Appointment Booked Successfully!</div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    © 2025 AgriInnovators — Expert Consultation
+  </div>
+
+  <script>
+    /* Sidebar */
+    const sidebar=document.getElementById("sidebar");
+    const sbBackdrop=document.getElementById("sidebar-backdrop");
+    document.getElementById("menuBtn").onclick=()=>{
+      sidebar.style.right="0"; sbBackdrop.style.display="block";
+    };
+    sbBackdrop.onclick=()=>{
+      sidebar.style.right="-260px"; sbBackdrop.style.display="none";
+    };
+
+    /* Logout */
+    document.getElementById("logoutBtn").onclick=()=>{
+      localStorage.removeItem("loggedIn");
+      // window.location="login.html";
+    };
+
+    /* Dark Mode */
+    const darkToggle=document.getElementById("darkToggle");
+    function applyTheme(){
+      const theme=localStorage.getItem("theme")||"light";
+      document.body.className=theme;
+      darkToggle.textContent = theme==="dark" ? "☀️" : "🌙";
+    }
+    darkToggle.onclick=()=>{
+      const t=localStorage.getItem("theme")==="dark"?"light":"dark";
+      localStorage.setItem("theme",t);
+      applyTheme();
+    };
+    applyTheme();
+
+    /* Language */
+    const languageSelect=document.getElementById("languageSelect");
+    languageSelect.value=localStorage.getItem("lang")||"en";
+    languageSelect.onchange=e=>{
+      localStorage.setItem("lang",e.target.value);
+    };
+
+    /* Notifications */
+    const notifPanel=document.getElementById("notifPanel");
+    const notifBell=document.getElementById("notifBell");
+    const notifBadge=document.getElementById("notifBadge");
+    const notifList=document.getElementById("notifList");
+    const notifications=[
+      { text:"📅 New expert slot opened for tomorrow", time:"Just now" },
+      { text:"🌾 New advisory on wheat rust uploaded", time:"Today" },
+      { text:"☎️ Reminder: call with expert at 5 PM", time:"Yesterday" }
+    ];
+    notifList.innerHTML=notifications.map(n=>`
+      <div class='notif-item'>
+        <p>${n.text}</p><small>${n.time}</small>
+      </div>
+    `).join("");
+    notifBell.onclick=(e)=>{
+      e.stopPropagation();
+      notifPanel.classList.toggle("show");
+      notifBadge.style.display="none";
+    };
+    document.addEventListener("click", e=>{
+      if(!notifPanel.contains(e.target) && !notifBell.contains(e.target)){
+        notifPanel.classList.remove("show");
+      }
+    });
+
+    /* APPOINTMENTS DATA */
+    let appointments = [];
+    try {
+      appointments = JSON.parse(localStorage.getItem("appointments") || "[]");
+    } catch(e) {
+      appointments = [];
+    }
+
+    function saveAppointments(){
+      localStorage.setItem("appointments", JSON.stringify(appointments));
+    }
+
+    function renderAppointments(){
+      const container=document.getElementById("appointmentsContainer");
+      if(!appointments.length){
+        container.innerHTML="<p style='font-size:0.85rem;opacity:0.8;'>No appointments yet. Book one above.</p>";
+        return;
+      }
+      container.innerHTML="";
+      appointments
+        .sort((a,b)=>new Date(a.date)-new Date(b.date))
+        .forEach(app=>{
+          container.innerHTML += `
+            <div class="appointment-card">
+              <h3>${app.expert}</h3>
+              <div class="appointment-meta">
+                ${app.date} &nbsp;•&nbsp; ${app.name} &nbsp;•&nbsp; ${app.phone}
+              </div>
+              <div class="appointment-meta">
+                <span class="status ${app.status.toLowerCase()}">${app.status}</span>
+              </div>
+              <div class="appointment-actions">
+                <button onclick="startCallForExpert('${app.expert.replace(/'/g, "\\'")}')">Call</button>
+                <button onclick="openChat('${app.expert.replace(/'/g, "\\'")}')">Chat</button>
+                <button onclick="updateAppointmentStatus(${app.id}, 'Completed')">Mark Done</button>
+                <button onclick="updateAppointmentStatus(${app.id}, 'Cancelled')">Cancel</button>
+              </div>
+            </div>
+          `;
+        });
+    }
+
+    function updateAppointmentStatus(id, status){
+      const idx = appointments.findIndex(a=>a.id===id);
+      if(idx>-1){
+        appointments[idx].status = status;
+        saveAppointments();
+        renderAppointments();
+      }
+    }
+
+    renderAppointments();
+
+    /* BOOKING */
+    function openBooking(expert){
+      document.getElementById("b_expert").value=expert;
+      document.getElementById("bookingFormBox").style.display="block";
+      window.scrollTo({top:document.getElementById("bookingFormBox").offsetTop-80, behavior:"smooth"});
+    }
+
+    function submitBooking(){
+      const expert=document.getElementById("b_expert").value.trim();
+      const name=document.getElementById("b_name").value.trim();
+      const phone=document.getElementById("b_phone").value.trim();
+      const date=document.getElementById("b_date").value.trim();
+      const desc=document.getElementById("b_desc").value.trim();
+
+      if(!expert || !name || !phone || !date){
+        alert("Please fill all required fields.");
+        return;
+      }
+
+      const newApp={
+        id:Date.now(),
+        expert,
+        name,
+        phone,
+        date,
+        desc,
+        status:"Upcoming"
+      };
+      appointments.push(newApp);
+      saveAppointments();
+      renderAppointments();
+
+      const popup=document.getElementById("popup");
+      popup.textContent="Appointment Booked Successfully!";
+      popup.style.top="90px";
+      setTimeout(()=> popup.style.top="-300px", 2500);
+
+      document.getElementById("bookingFormBox").style.display="none";
+      document.getElementById("b_name").value="";
+      document.getElementById("b_phone").value="";
+      document.getElementById("b_date").value="";
+      document.getElementById("b_desc").value="";
+    }
+
+    /* VOICE CALL (SIMULATED) */
+    let currentCallExpert=null;
+    let callSeconds=0;
+    let callTimerId=null;
+    let callMuted=false;
+
+    const callExpertNameEl=document.getElementById("callExpertName");
+    const callStatusEl=document.getElementById("callStatus");
+    const callTimerEl=document.getElementById("callTimer");
+    const btnCallStart=document.getElementById("btnCallStart");
+    const btnCallEnd=document.getElementById("btnCallEnd");
+    const btnCallMute=document.getElementById("btnCallMute");
+
+    function formatTime(sec){
+      const m = String(Math.floor(sec/60)).padStart(2,"0");
+      const s = String(sec%60).padStart(2,"0");
+      return `${m}:${s}`;
+    }
+
+    function startCallTimer(){
+      callSeconds=0;
+      callTimerEl.textContent="00:00";
+      if(callTimerId) clearInterval(callTimerId);
+      callTimerId=setInterval(()=>{
+        callSeconds++;
+        callTimerEl.textContent=formatTime(callSeconds);
+      },1000);
+    }
+
+    function stopCallTimer(){
+      if(callTimerId) clearInterval(callTimerId);
+      callTimerId=null;
+    }
+
+    function startCall(){
+      if(!currentCallExpert){
+        alert("First select an expert or appointment to call.");
+        return;
+      }
+      callStatusEl.textContent="In call with "+currentCallExpert;
+      btnCallStart.disabled=true;
+      btnCallEnd.disabled=false;
+      btnCallMute.disabled=false;
+      startCallTimer();
+    }
+
+    function endCall(){
+      if(!currentCallExpert) return;
+      callStatusEl.textContent="Call ended with "+currentCallExpert;
+      btnCallStart.disabled=false;
+      btnCallEnd.disabled=true;
+      btnCallMute.disabled=true;
+      stopCallTimer();
+      currentCallExpert=null;
+      setTimeout(()=>{
+        callExpertNameEl.textContent="No active call";
+        callStatusEl.textContent="Select an expert or appointment and start a voice call.";
+        callTimerEl.textContent="00:00";
+      },2000);
+    }
+
+    function toggleMute(){
+      callMuted=!callMuted;
+      btnCallMute.textContent = callMuted ? "Unmute" : "Mute";
+      callStatusEl.textContent = callMuted
+        ? "In call (muted) with "+(currentCallExpert||"")
+        : "In call with "+(currentCallExpert||"");
+    }
+
+    btnCallStart.onclick=startCall;
+    btnCallEnd.onclick=endCall;
+    btnCallMute.onclick=toggleMute;
+
+    function startCallForExpert(expert){
+      currentCallExpert=expert;
+      callExpertNameEl.textContent="Calling "+expert;
+      callStatusEl.textContent="Press Start Call to begin.";
+      btnCallStart.disabled=false;
+      btnCallEnd.disabled=true;
+      btnCallMute.disabled=true;
+      window.scrollTo({top:document.getElementById("callSection").offsetTop-80, behavior:"smooth"});
+    }
+
+    /* CHAT (LOCAL SIMULATION) */
+    let currentChatExpert=null;
+    let chatMessages=[];
+    try{
+      chatMessages = JSON.parse(localStorage.getItem("chatMessages")||"[]");
+    }catch(e){
+      chatMessages=[];
+    }
+
+    const chatExpertNameEl=document.getElementById("chatExpertName");
+    const chatMessagesEl=document.getElementById("chatMessages");
+    const chatInput=document.getElementById("chatInput");
+    const chatSendBtn=document.getElementById("chatSendBtn");
+
+    function saveChatMessages(){
+      localStorage.setItem("chatMessages", JSON.stringify(chatMessages));
+    }
+
+    function renderChat(){
+      chatMessagesEl.innerHTML="";
+      if(!currentChatExpert){
+        chatMessagesEl.innerHTML="<div style='font-size:0.85rem;opacity:0.8;'>Select an expert and start chatting.</div>";
+        return;
+      }
+      const list = chatMessages.filter(m=>m.expert===currentChatExpert);
+      if(!list.length){
+        chatMessagesEl.innerHTML="<div style='font-size:0.85rem;opacity:0.8;'>Start conversation with "+currentChatExpert+".</div>";
+        return;
+      }
+      list.forEach(m=>{
+        const div=document.createElement("div");
+        div.className="chat-message "+m.from;
+        div.innerHTML=`<span class="from">${m.from==="user"?"You":"Expert"}</span>: ${m.text}`;
+        chatMessagesEl.appendChild(div);
+      });
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    function openChat(expert){
+      currentChatExpert=expert;
+      chatExpertNameEl.textContent=expert;
+      renderChat();
+      window.scrollTo({top:document.getElementById("chatSection").offsetTop-80, behavior:"smooth"});
+    }
+
+    function sendChatMessage(){
+      const text=chatInput.value.trim();
+      if(!currentChatExpert){
+        alert("Select an expert to chat with.");
+        return;
+      }
+      if(!text) return;
+      chatMessages.push({
+        expert:currentChatExpert,
+        from:"user",
+        text,
+        time:Date.now()
+      });
+      saveChatMessages();
+      chatInput.value="";
+      renderChat();
+
+      setTimeout(()=>{
+        chatMessages.push({
+          expert:currentChatExpert,
+          from:"expert",
+          text:"Thanks for your message. I will guide you step by step.",
+          time:Date.now()
+        });
+        saveChatMessages();
+        renderChat();
+      },800);
+    }
+
+    chatSendBtn.onclick=sendChatMessage;
+    chatInput.addEventListener("keyup",e=>{
+      if(e.key==="Enter") sendChatMessage();
+    });
+
+    /* RATING & REVIEWS */
+    let ratingExpert=null;
+    let selectedRating=0;
+
+    function slugifyExpert(name){
+      return name.replace(/\s+/g,"_").toLowerCase();
+    }
+
+    function loadReviews(expert){
+      const key="reviews_"+slugifyExpert(expert);
+      try{
+        return JSON.parse(localStorage.getItem(key) || "[]");
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveReviews(expert, reviews){
+      const key="reviews_"+slugifyExpert(expert);
+      localStorage.setItem(key, JSON.stringify(reviews));
+    }
+
+    function updateRatingSummary(){
+      const cards=document.querySelectorAll(".expert-card");
+      cards.forEach(card=>{
+        const expert=card.getAttribute("data-expert");
+        const reviews=loadReviews(expert);
+        const summaryEl=document.getElementById("ratingSummary-"+expert);
+        if(!summaryEl) return;
+        if(!reviews.length){
+          summaryEl.textContent="⭐ No ratings yet";
+        }else{
+          const avg = reviews.reduce((s,r)=>s+r.rating,0)/reviews.length;
+          summaryEl.textContent=`⭐ ${avg.toFixed(1)} (${reviews.length} reviews)`;
+        }
+      });
+    }
+
+    function renderReviews(){
+      const reviewsList=document.getElementById("reviewsList");
+      if(!ratingExpert){
+        reviewsList.innerHTML="";
+        return;
+      }
+      const reviews=loadReviews(ratingExpert);
+      if(!reviews.length){
+        reviewsList.innerHTML="<p style='font-size:0.85rem;opacity:0.8;'>No reviews yet for "+ratingExpert+".</p>";
+        return;
+      }
+      reviewsList.innerHTML="";
+      reviews.slice().reverse().forEach(r=>{
+        const div=document.createElement("div");
+        div.className="review-card";
+        div.innerHTML=`
+          <div>⭐ ${r.rating} — <strong>${ratingExpert}</strong></div>
+          <div style="font-size:0.8rem;opacity:0.9;">${r.comment || "No comment"}</div>
+        `;
+        reviewsList.appendChild(div);
+      });
+    }
+
+    function highlightStars(){
+      const stars=document.querySelectorAll("#ratingStars .star");
+      stars.forEach(star=>{
+        const val=Number(star.getAttribute("data-value"));
+        if(val<=selectedRating) star.classList.add("selected");
+        else star.classList.remove("selected");
+      });
+    }
+
+    function openRating(expert){
+      ratingExpert=expert;
+      selectedRating=0;
+      document.getElementById("ratingTargetText").textContent="Rating for: "+expert;
+      document.getElementById("ratingComment").value="";
+      highlightStars();
+      renderReviews();
+      window.scrollTo({top:document.getElementById("ratingSection").offsetTop-80, behavior:"smooth"});
+    }
+
+    const starElems=document.querySelectorAll("#ratingStars .star");
+    starElems.forEach(star=>{
+      star.onclick=()=>{
+        selectedRating=Number(star.getAttribute("data-value"));
+        highlightStars();
+      };
+    });
+
+    document.getElementById("ratingSubmitBtn").onclick=()=>{
+      if(!ratingExpert){
+        alert("Select an expert to rate.");
+        return;
+      }
+      if(!selectedRating){
+        alert("Please select star rating.");
+        return;
+      }
+      const comment=document.getElementById("ratingComment").value.trim();
+      const reviews=loadReviews(ratingExpert);
+      reviews.push({
+        rating:selectedRating,
+        comment,
+        time:Date.now()
+      });
+      saveReviews(ratingExpert,reviews);
+      selectedRating=0;
+      highlightStars();
+      document.getElementById("ratingComment").value="";
+      renderReviews();
+      updateRatingSummary();
+
+      const popup=document.getElementById("popup");
+      popup.textContent="Thank you for rating "+ratingExpert+"!";
+      popup.style.top="90px";
+      setTimeout(()=> popup.style.top="-300px", 2500);
+    };
+
+    updateRatingSummary(); // initial
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Forecast – AgriInnovators</title>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---------------------------------------
+   BASE STYLES
+----------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #74ebd5, #9face6);
+  padding-top: 90px;  /* space for navbar */
+  padding-bottom: 70px; /* space for fixed footer */
+  transition: 0.3s;
+}
+
+body.dark {
+  background: #1c1f1d;
+  color: #ffffff;
+}
+
+/* ---------------------------------------
+   NAVBAR (Compact)
+----------------------------------------- */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  height: 70px;
+  background: #27ae60;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Notification Icon */
+.notif-container {
+  position: relative;
+  cursor: pointer;
+}
+.notif-bell {
+  font-size: 22px;
+}
+.notif-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* Notification Panel */
+.notif-panel {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: 260px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  display: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 2000;
+}
+.notif-panel.show {
+  display: block;
+}
+.notif-panel h3 {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+}
+.notif-item {
+  background: #eefcf1;
+  margin-bottom: 6px;
+  padding: 8px;
+  border-left: 4px solid #27ae60;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+body.dark .notif-panel {
+  background: #2f3431;
+  color: #fff;
+}
+body.dark .notif-item {
+  background: #1e2220;
+}
+
+/* Language Selector */
+.lang-select {
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+/* Dark Mode Toggle */
+.dark-toggle {
+  font-size: 22px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 8px;
+  background: #fff;
+  color: #27ae60;
+}
+body.dark .dark-toggle {
+  background: #2a2f2c;
+  color: #fff;
+}
+
+/* Sidebar Button */
+.menu-btn {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ---------------------------------------
+   SIDEBAR
+----------------------------------------- */
+.sidebar {
+  position: fixed;
+  right: -260px;
+  top: 0;
+  height: 100%;
+  width: 260px;
+  background: #ffffff;
+  padding: 80px 20px;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.2);
+  transition: 0.4s;
+  z-index: 1200;
+}
+.sidebar a {
+  display: block;
+  text-decoration: none;
+  padding: 12px 0;
+  font-size: 18px;
+  color: #27ae60;
+  font-weight: 600;
+}
+.sidebar a:hover {
+  color: white;
+  background: #27ae60;
+  padding-left: 10px;
+  border-radius: 6px;
+}
+#sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  z-index: 1100;
+}
+
+/* ---------------------------------------
+   WEATHER CONTAINER
+----------------------------------------- */
+.container {
+  width: 420px;
+  margin: auto;
+  background: #ffffffcc;
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
+}
+body.dark .container {
+  background: #2f3431aa;
+  color: #fff;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+}
+.search-box input {
+  flex: 1;
+  background: #f1f1f1;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+}
+.search-box input:focus {
+  outline: none;
+  background: #e6f7ff;
+}
+.search-box button {
+  background: #27ae60;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Voice Assistant */
+.voice-assistant {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+.va-left {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+}
+.va-label {
+  font-weight: 600;
+}
+.va-status {
+  font-size: 0.78rem;
+  color: #555;
+}
+body.dark .va-status {
+  color: #ddd;
+}
+.va-mic {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: #27ae60;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+}
+.va-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 1.2rem;
+}
+.va-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.5);
+  animation: pulse 1.8s infinite;
+}
+.va-wave:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.va-mic.idle .va-wave {
+  display: none;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Weather body */
+.weather-body {
+  display: none;
+  margin-top: 20px;
+  text-align: center;
+}
+.weather-emoji {
+  font-size: 80px;
+}
+.temperature {
+  font-size: 40px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.description {
+  font-size: 18px;
+  text-transform: capitalize;
+  margin-top: 4px;
+}
+.feels-like {
+  font-size: 14px;
+  margin-top: 4px;
+  color: #555;
+}
+body.dark .feels-like {
+  color: #ddd;
+}
+
+.weather-details,
+.extra-details {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.weather-details i,
+.extra-details i {
+  font-size: 28px;
+}
+
+/* Advisory box */
+.advisory {
+  margin-top: 20px;
+  background: #eefcf1;
+  padding: 10px;
+  border-radius: 8px;
+}
+body.dark .advisory {
+  background: #1e2220;
+}
+
+/* ---------------------------------------
+   SEVERE WEATHER ALERTS
+----------------------------------------- */
+.alert-box {
+  background: #fff3cd;
+  border-left: 5px solid #ffa502;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  display: none;
+}
+.alert-box strong {
+  font-size: 1rem;
+  color: #d35400;
+}
+body.dark .alert-box {
+  background: #3a3322;
+  border-color: #ffb84d;
+  color: #fff;
+}
+
+/* ---------------------------------------
+   AIR QUALITY (AQI)
+----------------------------------------- */
+.aqi-box {
+  margin-top: 20px;
+  background: #eef9ff;
+  padding: 12px;
+  border-radius: 10px;
+  border-left: 5px solid #3498db;
+}
+.aqi-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.aqi-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.aqi-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #fff;
+  margin-top: 6px;
+}
+body.dark .aqi-box {
+  background: #1e2a34;
+  color: #f0f0f0;
+}
+
+/* Forecast */
+.forecast {
+  margin-top: 25px;
+}
+.forecast h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+.forecast-cards {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px;
+}
+.forecast-card {
+  min-width: 120px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+  text-align: center;
+  font-size: 0.8rem;
+}
+body.dark .forecast-card {
+  background: #1e2220;
+}
+.forecast-emoji {
+  font-size: 35px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  padding: 12px;
+  text-align: center;
+  background: #27ae60;
+  color: #fff;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+  }
+  .nav-left {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- 🌿 NAVBAR -->
+<div class="navbar">
+  <div class="nav-left">
+    🌦 Weather
+  </div>
+
+  <div class="nav-right">
+
+    <!-- Notification Center -->
+    <div class="notif-container">
+      <div class="notif-bell" id="notifBell">🔔</div>
+      <div class="notif-badge" id="notifBadge">3</div>
+      <div class="notif-panel" id="notifPanel">
+        <h3>Notifications</h3>
+        <div id="notifList"></div>
+      </div>
+    </div>
+
+    <!-- Language -->
+    <select id="languageSelect" class="lang-select">
+      <option value="en">EN</option>
+      <option value="hi">HI</option>
+      <option value="bn">BN</option>
+      <option value="mr">MR</option>
+      <option value="pa">PA</option>
+    </select>
+
+    <!-- Dark Mode -->
+    <div class="dark-toggle" id="darkToggle">🌙</div>
+
+    <!-- Profile -->
+    <a href="profile.html" style="color:white; font-size:20px;">👤</a>
+
+    <!-- Logout -->
+    <div class="login-btn" id="logoutBtn" style="cursor:pointer;">⎋</div>
+
+    <!-- Menu -->
+    <div class="menu-btn" id="menuBtn">☰</div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <a href="main.html">🏠 Dashboard</a>
+  <a href="chatbot.html">🤖 AI Assistant</a>
+  <a href="market.html">💰 Market Prices</a>
+  <a href="weather.html">🌦 Weather</a>
+  <a href="govd.html">🏛 Govt Schemes</a>
+  <a href="Expert.html">👨‍🌾 Expert</a>
+</div>
+<div id="sidebar-backdrop"></div>
+
+
+<!-- WEATHER BODY -->
+<div class="container">
+  <div class="search-box">
+    <input type="text" placeholder="Enter city..." class="input-box">
+    <button id="searchBtn"><i class="fa fa-search"></i></button>
+  </div>
+
+  <!-- Voice Assistant -->
+  <div class="voice-assistant">
+    <div class="va-left">
+      <span class="va-label">Voice Assistant</span>
+      <span class="va-status" id="vaStatus">Tap the mic and say a city name</span>
+    </div>
+    <button class="va-mic idle" id="vaMic" type="button">
+      <span class="va-wave"></span>
+      <span class="va-wave"></span>
+      <span class="va-icon">🎙</span>
+    </button>
+  </div>
+
+  <div class="location-not-found" style="display:none;color:red;text-align:center;margin-top:15px;">
+    <h2>Location Not Found!</h2>
+  </div>
+
+  <div class="weather-body">
+    <div id="weatherEmoji" class="weather-emoji">☁️</div>
+
+    <p class="temperature">0°C</p>
+    <p class="description">Description</p>
+    <p class="feels-like">Feels like: 0°C</p>
+
+    <div class="weather-details">
+      <div><i class="fa fa-droplet"></i> <span id="humidity">0%</span></div>
+      <div><i class="fa fa-wind"></i> <span id="wind-speed">0 KM/h</span></div>
+    </div>
+
+    <div class="extra-details">
+      <div><i class="fa fa-umbrella"></i> <span id="rain-chance">0%</span></div>
+      <div><i class="fa fa-sun"></i> <span id="sunrise">00:00</span></div>
+      <div><i class="fa fa-moon"></i> <span id="sunset">00:00</span></div>
+    </div>
+
+    <div class="advisory">
+      <h3>🌱 Crop Advisory</h3>
+      <p id="crop-advice">Advice will appear here...</p>
+    </div>
+
+    <!-- 🌩 Severe Weather Alerts -->
+    <div class="alert-box" id="alertBox">
+      <strong>Severe Weather Alert:</strong>
+      <p id="alertMessage">Alert details will appear here.</p>
+    </div>
+
+    <!-- 🌫 Air Quality (AQI) -->
+    <div class="aqi-box">
+      <p class="aqi-title">🌫 Air Quality Index (AQI)</p>
+      <p class="aqi-value"><span id="aqiValue">–</span></p>
+      <span id="aqiBadge" class="aqi-badge">Loading…</span>
+      <p id="aqiAdvice" style="font-size:0.9rem;margin-top:4px;">AQI details will appear here.</p>
+    </div>
+  </div>
+
+  <div class="forecast">
+    <h3>5-Day Forecast</h3>
+    <div class="forecast-cards" id="forecast-cards"></div>
+  </div>
+</div>
+
+<div class="footer">
+  © 2025 AgriInnovators – AI-Based Farmer Advisory System
+</div>
+
+<script>
+/* ================================
+   AUTH (REDIRECT IF NOT LOGGED IN)
+================================= */
+if (localStorage.getItem("loggedIn") !== "true") {
+  window.location = "login.html";
+}
+
+/* ================================
+   SIDEBAR
+================================= */
+const sidebar = document.getElementById("sidebar");
+const backdrop = document.getElementById("sidebar-backdrop");
+
+document.getElementById("menuBtn").onclick = () => {
+  sidebar.style.right = "0px";
+  backdrop.style.display = "block";
+};
+backdrop.onclick = () => {
+  sidebar.style.right = "-260px";
+  backdrop.style.display = "none";
+};
+
+/* ================================
+   LOGOUT
+================================= */
+document.getElementById("logoutBtn").onclick = () => {
+  localStorage.removeItem("loggedIn");
+  window.location = "login.html";
+};
+
+/* ===============================
+   DARK MODE
+================================= */
+const darkToggle = document.getElementById("darkToggle");
+function applyTheme() {
+  const theme = localStorage.getItem("theme") || "light";
+  document.body.className = theme;
+  darkToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+}
+darkToggle.onclick = () => {
+  const t = localStorage.getItem("theme") === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", t);
+  applyTheme();
+};
+applyTheme();
+
+/* ===============================
+   LANGUAGES (store preference)
+================================= */
+const langSelect = document.getElementById("languageSelect");
+langSelect.onchange = e => {
+  localStorage.setItem("lang", e.target.value);
+};
+langSelect.value = localStorage.getItem("lang") || "en";
+
+/* ===============================
+   NOTIFICATION CENTER
+================================= */
+const notifBell = document.getElementById("notifBell");
+const notifPanel = document.getElementById("notifPanel");
+const notifBadge = document.getElementById("notifBadge");
+const notifList = document.getElementById("notifList");
+
+const notifications = [
+  { text: "🌧 Rain expected in 3 hours.", time: "Just now" },
+  { text: "🌡 High temperature today: 35°C.", time: "30 minutes ago" },
+  { text: "💨 High wind alert!", time: "2 hours ago" }
+];
+
+notifList.innerHTML = notifications.map(n => `
+  <div class="notif-item">
+    <p>${n.text}</p>
+    <small>${n.time}</small>
+  </div>
+`).join("");
+
+notifBell.onclick = () => {
+  notifPanel.classList.toggle("show");
+  notifBadge.style.display = "none";
+};
+
+document.addEventListener("click", e => {
+  if (!notifPanel.contains(e.target) && !notifBell.contains(e.target)) {
+    notifPanel.classList.remove("show");
+  }
+});
+
+/* ===============================
+   WEATHER + EMOJI ICONS
+================================= */
+const inputBox = document.querySelector(".input-box");
+const searchBtn = document.getElementById("searchBtn");
+const weatherBody = document.querySelector(".weather-body");
+const locationNotFound = document.querySelector(".location-not-found");
+const crop_advice = document.getElementById("crop-advice");
+const temperatureEl = document.querySelector(".temperature");
+const descriptionEl = document.querySelector(".description");
+const feelsLikeEl = document.querySelector(".feels-like");
+const humidityEl = document.getElementById("humidity");
+const windSpeedEl = document.getElementById("wind-speed");
+const rainChanceEl = document.getElementById("rain-chance");
+const sunriseEl = document.getElementById("sunrise");
+const sunsetEl = document.getElementById("sunset");
+const weatherEmojiEl = document.getElementById("weatherEmoji");
+const API_KEY = "85e0fe80174b412d4c98586b27d7981c"; // OpenWeather key
+
+const emojiMap = {
+  Clouds: "☁️",
+  Clear: "☀️",
+  Rain: "🌧️",
+  Drizzle: "🌦️",
+  Thunderstorm: "⛈️",
+  Snow: "❄️",
+  Mist: "🌫️",
+  Fog: "🌫️",
+  Haze: "🌁",
+  Smoke: "💨",
+  Dust: "🌪️",
+  Sand: "🌪️",
+  Squall: "💨",
+  Tornado: "🌪️"
+};
+
+async function checkWeather(city) {
+  if (!city) return;
+
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+  const res = await fetch(url);
+  const data = await res.json();
+
+  if (data.cod === "404" || data.cod === "400") {
+    locationNotFound.style.display = "block";
+    weatherBody.style.display = "none";
+    return;
+  }
+
+  locationNotFound.style.display = "none";
+  weatherBody.style.display = "block";
+
+  const temp = Math.round(data.main.temp);
+  const feels = Math.round(data.main.feels_like);
+  const cond = data.weather[0].main;
+  const desc = data.weather[0].description;
+
+  temperatureEl.innerHTML = temp + "°C";
+  descriptionEl.textContent = desc;
+  feelsLikeEl.textContent = "Feels like: " + feels + "°C";
+  humidityEl.textContent = data.main.humidity + "%";
+  windSpeedEl.textContent = data.wind.speed + " km/h";
+  rainChanceEl.textContent = (data.clouds?.all ?? 0) + "%";
+  sunriseEl.textContent = new Date(data.sys.sunrise * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  sunsetEl.textContent = new Date(data.sys.sunset * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+  weatherEmojiEl.textContent = emojiMap[cond] || "☁️";
+
+  if (temp > 32) {
+    crop_advice.textContent = "Very hot 🌞 – irrigate frequently, avoid spraying in afternoon heat.";
+  } else if (cond.toLowerCase().includes("rain")) {
+    crop_advice.textContent = "Rainy 🌧 – good for paddy, avoid over-irrigation and protect stored grains.";
+  } else if (temp < 15) {
+    crop_advice.textContent = "Cold ❄ – suitable for wheat and mustard, protect sensitive vegetable crops.";
+  } else {
+    crop_advice.textContent = "Mild 🌱 – good day for sowing, weeding and fertilizer application.";
+  }
+
+  detectWeatherAlerts(data);
+  fetchAQI(data.coord.lat, data.coord.lon);
+  speakWeatherSummary(city, temp, cond, desc);
+  checkForecast(city);
+}
+
+/* Severe weather alerts */
+function detectWeatherAlerts(data) {
+  const alertBox = document.getElementById("alertBox");
+  const alertMessage = document.getElementById("alertMessage");
+
+  let temp = data.main.temp;
+  let wind = data.wind.speed;
+  let cond = data.weather[0].main.toLowerCase();
+
+  let alert = "";
+
+  if (wind > 35) {
+    alert = "High Wind Speed ⚠️ — secure loose items and avoid spraying pesticides.";
+  } else if (cond.includes("storm") || cond.includes("thunder")) {
+    alert = "Thunderstorm ⚡ — avoid fieldwork, strong lightning possible.";
+  } else if (cond.includes("rain") && data.rain?.["1h"] > 10) {
+    alert = "Heavy Rain 🌧️ — flooding possible, protect stored grains.";
+  } else if (temp > 40) {
+    alert = "Heatwave 🔥 — extreme heat, irrigate crops and avoid noon fieldwork.";
+  } else if (temp < 5) {
+    alert = "Severe Cold ❄️ — protect vegetables & newborn livestock.";
+  }
+
+  if (alert !== "") {
+    alertBox.style.display = "block";
+    alertMessage.textContent = alert;
+    speakAlert(alert);
+  } else {
+    alertBox.style.display = "none";
+  }
+}
+
+function speakAlert(alertText) {
+  if (!("speechSynthesis" in window)) return;
+  const msg = new SpeechSynthesisUtterance(alertText);
+  msg.lang = "en-IN";
+  window.speechSynthesis.speak(msg);
+}
+
+/* AQI fetch */
+async function fetchAQI(lat, lon) {
+  const url = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${API_KEY}`;
+  const res = await fetch(url);
+  const data = await res.json();
+
+  if (!data.list || !data.list.length) return;
+
+  const aqi = data.list[0].main.aqi;
+  const aqiVal = document.getElementById("aqiValue");
+  const badge = document.getElementById("aqiBadge");
+  const advice = document.getElementById("aqiAdvice");
+
+  let text = "";
+  let color = "";
+
+  switch (aqi) {
+    case 1: text = "Good"; color = "#2ecc71"; break;
+    case 2: text = "Fair"; color = "#f1c40f"; break;
+    case 3: text = "Moderate"; color = "#e67e22"; break;
+    case 4: text = "Poor"; color = "#e74c3c"; break;
+    case 5: text = "Hazardous"; color = "#8e44ad"; break;
+  }
+
+  aqiVal.textContent = aqi + " (" + text + ")";
+  badge.textContent = text;
+  badge.style.background = color;
+
+  const healthAdvice = {
+    1: "Air quality is clean. Safe for outdoor activities.",
+    2: "Fair air quality. Sensitive people should limit exposure.",
+    3: "Moderate: consider mask for long exposure.",
+    4: "Poor air quality. Avoid extended outdoor work.",
+    5: "Hazardous! Stay indoors and avoid all fieldwork."
+  };
+
+  advice.textContent = healthAdvice[aqi];
+}
+
+/* Forecast with emojis */
+async function checkForecast(city) {
+  const url = `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+  const res = await fetch(url);
+  const data = await res.json();
+
+  const cards = document.getElementById("forecast-cards");
+  cards.innerHTML = "";
+
+  if (!data.list) return;
+
+  const days = data.list.filter(d => d.dt_txt.includes("12:00:00"));
+
+  days.forEach(d => {
+    const dateLabel = new Date(d.dt_txt).toLocaleDateString([], { weekday: "short", day: "numeric" });
+    const mainCond = d.weather[0].main;
+    const temp = Math.round(d.main.temp);
+    const desc = d.weather[0].description;
+    const emoji = emojiMap[mainCond] || "☁️";
+
+    cards.innerHTML += `
+      <div class="forecast-card">
+        <span class="forecast-emoji">${emoji}</span>
+        <h4>${dateLabel}</h4>
+        <p>${temp}°C</p>
+        <p>${desc}</p>
+      </div>
+    `;
+  });
+}
+
+searchBtn.onclick = () => {
+  const city = inputBox.value.trim();
+  if (city) checkWeather(city);
+};
+
+/* ===============================
+   VOICE ASSISTANT (LISTEN + SPEAK)
+================================= */
+const vaMic = document.getElementById("vaMic");
+const vaStatus = document.getElementById("vaStatus");
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let listening = false;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.lang = "en-IN";
+
+  recognition.onstart = () => {
+    listening = true;
+    vaMic.classList.remove("idle");
+    vaStatus.textContent = "Listening... say a city name (e.g., Lucknow)";
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    vaMic.classList.add("idle");
+    vaStatus.textContent = "Tap the mic and say a city name";
+  };
+
+  recognition.onerror = () => {
+    listening = false;
+    vaMic.classList.add("idle");
+    vaStatus.textContent = "Could not hear clearly. Tap and try again.";
+  };
+
+  recognition.onresult = e => {
+    const transcript = e.results[0][0].transcript;
+    inputBox.value = transcript;
+    vaStatus.textContent = `You said: "${transcript}" – fetching weather...`;
+    checkWeather(transcript);
+  };
+} else {
+  vaStatus.textContent = "Voice not supported in this browser.";
+  vaMic.disabled = true;
+}
+
+if (vaMic && recognition) {
+  vaMic.onclick = () => {
+    if (!listening) recognition.start();
+    else recognition.stop();
+  };
+}
+
+/* Text-to-Speech summary */
+function speakWeatherSummary(city, temp, cond, desc) {
+  if (!("speechSynthesis" in window)) return;
+  const summary = `Weather in ${city}. Temperature ${temp} degree Celsius. Condition: ${desc}.`;
+  const utter = new SpeechSynthesisUtterance(summary);
+  utter.lang = "en-IN";
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+}
+</script>
+
+</body>
+</html>

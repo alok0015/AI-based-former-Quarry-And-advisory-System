@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Prices – AgriInnovators</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #333;
+      padding-top: 110px;  /* space for 2-row navbar */
+      padding-bottom: 70px; /* space for footer */
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark {
+      background: #121416;
+      color: #f9fafb;
+    }
+
+    /* ===== NAVBAR (Dual Row) ===== */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: #27ae60;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 16px;
+    }
+
+    .nav-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-subtitle {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-tools button,
+    .nav-tools .icon-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .nav-tools .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .nav-tools .icon-btn:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-1px);
+    }
+
+    .nav-tools .profile-link {
+      text-decoration: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.18);
+      font-size: 1.1rem;
+    }
+
+    .nav-tools .logout-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.15);
+    }
+
+    .nav-tools .menu-btn {
+      font-size: 1.3rem;
+    }
+
+    .nav-language {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      font-size: 0.8rem;
+    }
+
+    .dark-toggle {
+      font-size: 1.2rem;
+    }
+
+    /* Notification */
+
+    .notif-container {
+      position: relative;
+    }
+
+    .notif-bell {
+      font-size: 1.2rem;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #e74c3c;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 5px;
+      border-radius: 999px;
+    }
+
+    .notif-panel {
+      position: absolute;
+      right: 0;
+      top: 36px;
+      width: 260px;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      display: none;
+      z-index: 2000;
+    }
+
+    .notif-panel.show {
+      display: block;
+    }
+
+    .notif-panel h3 {
+      font-size: 0.95rem;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .notif-item {
+      padding: 6px 4px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+    }
+
+    .notif-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    body.dark .notif-panel {
+      background: #1f2933;
+      color: #f9fafb;
+      border: 1px solid #374151;
+    }
+
+    body.dark .notif-item {
+      background: #111827;
+    }
+
+    /* ===== SIDEBAR ===== */
+
+    .sidebar {
+      position: fixed;
+      right: -260px;
+      top: 0;
+      height: 100%;
+      width: 260px;
+      background: #ffffff;
+      padding: 80px 20px;
+      box-shadow: -4px 0 12px rgba(0,0,0,0.2);
+      transition: 0.4s;
+      z-index: 1200;
+    }
+
+    .sidebar a {
+      display: block;
+      text-decoration: none;
+      padding: 10px 0;
+      font-size: 1rem;
+      color: #27ae60;
+      font-weight: 600;
+    }
+
+    .sidebar a:hover {
+      color: white;
+      background: #27ae60;
+      padding-left: 8px;
+      border-radius: 6px;
+    }
+
+    #sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 1100;
+    }
+
+    body.dark .sidebar {
+      background: #111827;
+      color: #e5e7eb;
+    }
+
+    body.dark .sidebar a {
+      color: #a7f3d0;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+
+    .container, .section {
+      background: white;
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 960px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    body.dark .container,
+    body.dark .section {
+      background: #1f2933;
+      color: #f9fafb;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.dark h2 {
+      color: #e5e7eb;
+    }
+
+    h2 span.icon {
+      font-size: 1.3rem;
+    }
+
+    p.section-subtext {
+      margin-top: -6px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    body.dark p.section-subtext {
+      color: #9ca3af;
+    }
+
+    .search-box {
+      display: flex;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      background: transparent;
+    }
+
+    .search-box button {
+      padding: 0 16px;
+      border: none;
+      background: #27ae60;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .search-box button:hover {
+      background: #1e8449;
+    }
+
+    body.dark .search-box {
+      background: #111827;
+      border-color: #374151;
+    }
+
+    body.dark .search-box input {
+      color: #e5e7eb;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #27ae60;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    tr:hover {
+      background: #f2f2f2;
+    }
+
+    body.dark th {
+      background: #16a34a;
+    }
+
+    body.dark td {
+      border-bottom-color: #374151;
+    }
+
+    body.dark tr:hover {
+      background: #111827;
+    }
+
+    .price-table {
+      overflow-x: auto;
+    }
+
+    .comparison-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .comparison-controls button {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .comparison-controls button:hover {
+      background: #e5f4ea;
+    }
+
+    body.dark .comparison-controls button {
+      background: #111827;
+      border-color: #374151;
+      color: #e5e7eb;
+    }
+
+    .alert-form {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin: 15px 0;
+    }
+
+    .alert-form.hidden {
+      display: none;
+    }
+
+    .alert-form label {
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .alert-form input,
+    .alert-form select {
+      padding: 7px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+    }
+
+    body.dark .alert-form input,
+    body.dark .alert-form select {
+      background: #111827;
+      color: #e5e7eb;
+      border-color: #374151;
+    }
+
+    .add-alert-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #1d4ed8;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .add-alert-btn:hover {
+      background: #1e40af;
+    }
+
+    .alert-item {
+      background: #f1f5f9;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .alert-item button {
+      background: #e74c3c;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    body.dark .alert-item {
+      background: #111827;
+      border: 1px solid #1f2933;
+    }
+
+    .prediction-box {
+      display: grid;
+      gap: 8px;
+      max-width: 450px;
+    }
+
+    .prediction-box label {
+      font-size: 0.9rem;
+    }
+
+    .prediction-box input {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+    }
+
+    body.dark .prediction-box input {
+      background: #111827;
+      color: #e5e7eb;
+      border-color: #374151;
+    }
+
+    .prediction-box button {
+      margin-top: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #9333ea;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .prediction-box button:hover {
+      background: #7e22ce;
+    }
+
+    .result {
+      font-weight: 500;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #1f2933;
+    }
+
+    body.dark .result {
+      color: #d1fae5;
+    }
+
+    .calculator {
+      display: grid;
+      gap: 10px;
+      max-width: 400px;
+    }
+
+    .calculator label {
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .calculator input {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+    }
+
+    body.dark .calculator input {
+      background: #111827;
+      color: #e5e7eb;
+      border-color: #374151;
+    }
+
+    .calculator button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #16a34a;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .calculator button:hover {
+      background: #15803d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px;
+      background: #27ae60;
+      color: white;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      left: 0;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-row {
+        padding-inline: 10px;
+      }
+
+      .nav-title {
+        font-size: 1.1rem;
+      }
+
+      .container, .section {
+        margin-inline: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR (Dual Row) ===== -->
+  <div class="navbar">
+    <!-- Row 1: Title -->
+    <div class="nav-row">
+      <div>
+        <div class="nav-title">
+          <span>📈 Market Prices</span>
+        </div>
+        <div class="nav-subtitle">
+          Real-time mandi & market intelligence for farmers
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Tools -->
+    <div class="nav-row">
+      <div style="font-size:0.85rem; opacity:0.9;">
+        Smart suggestions powered by AI
+      </div>
+      <div class="nav-tools">
+        <!-- Notifications -->
+        <div class="notif-container">
+          <button class="icon-btn" id="notifBtn" title="Notifications">
+            <span class="notif-bell">🔔</span>
+            <span class="notif-badge" id="notifBadge">3</span>
+          </button>
+          <div class="notif-panel" id="notifPanel">
+            <h3>Notifications</h3>
+            <div id="notifList"></div>
+          </div>
+        </div>
+
+        <!-- Language -->
+        <select id="languageSelect" class="nav-language" title="Language">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="bn">Bengali</option>
+          <option value="mr">MR</option>
+          <option value="pa">PA</option>
+        </select>
+
+        <!-- Dark Mode -->
+        <button class="icon-btn dark-toggle" id="darkToggle" title="Toggle Dark Mode">🌙</button>
+
+        <!-- Profile -->
+        <a href="profile.html" class="profile-link" title="Profile">👤</a>
+
+        <!-- Logout -->
+        <button class="icon-btn logout-btn" id="logoutBtn" title="Logout">⎋</button>
+
+        <!-- Sidebar Menu -->
+        <button class="icon-btn menu-btn" id="menuBtn" title="Menu">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <div class="sidebar" id="sidebar">
+    <a href="main.html">🏠 Dashboard</a>
+    <a href="chatbot.html">🤖 AI Assistant</a>
+    <a href="market.html">📈 Market Prices</a>
+    <a href="weather.html">🌦 Weather</a>
+    <a href="govd.html">🏛 Govt Schemes</a>
+    <a href="Expert.html">👨‍🌾 Expert Consultation</a>
+  </div>
+  <div id="sidebar-backdrop"></div>
+
+  <!-- 1️⃣ LIVE MANDI PRICES -->
+  <section class="container">
+    <h2><span class="icon">🌾</span> Mandi Market Prices</h2>
+    <p class="section-subtext">
+      Search latest mandi prices for your commodity across different markets.
+    </p>
+
+    <div class="search-box">
+      <input type="text" id="commodityInput" placeholder="Enter commodity, e.g. Wheat">
+      <button id="searchBtn">🔎</button>
+    </div>
+
+    <div class="price-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Commodity</th>
+            <th>Market</th>
+            <th>State</th>
+            <th>Modal Price (₹)</th>
+            <th>Min Price</th>
+            <th>Max Price</th>
+          </tr>
+        </thead>
+        <tbody id="priceData">
+          <tr><td colspan="6">🔎 Enter a commodity to fetch mandi data</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2️⃣ AI PRICE PREDICTION -->
+  <section class="section">
+    <h2><span class="icon">🤖</span> AI Price Prediction</h2>
+    <p class="section-subtext">
+      Get an AI-generated price insight based on commodity and market.
+    </p>
+
+    <div class="prediction-box">
+      <label>Commodity:
+        <input type="text" id="predictInput" placeholder="e.g. wheat">
+      </label>
+
+      <label>Market:
+        <input type="text" id="predictMarket" placeholder="e.g. Delhi Mandi">
+      </label>
+
+      <button id="predictBtn">🔮 Predict Price</button>
+
+      <div id="predictionResult" class="result"></div>
+    </div>
+  </section>
+
+  <!-- 3️⃣ MARKET COMPARISON -->
+  <section class="section">
+    <h2><span class="icon">🏪</span> Market Comparison</h2>
+    <p class="section-subtext">
+      Compare nearby markets by price, distance and transport to find best net returns.
+    </p>
+    <div class="comparison-controls">
+      <button onclick="sortMarkets('price')">Sort by Price</button>
+      <button onclick="sortMarkets('distance')">Sort by Distance</button>
+    </div>
+
+    <div class="table-container">
+      <table id="comparisonTable">
+        <thead>
+          <tr>
+            <th>Market</th>
+            <th>Price</th>
+            <th>Distance</th>
+            <th>Transport</th>
+            <th>Net Price</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4️⃣ PRICE ALERTS -->
+  <section class="section">
+    <h2><span class="icon">🚨</span> Price Alerts</h2>
+    <p class="section-subtext">
+      Create alerts to get notified when prices go above or below your target.
+    </p>
+    <button id="toggleAlertForm" class="add-alert-btn">+ Add Alert</button>
+
+    <div id="alertForm" class="alert-form hidden">
+      <label>Commodity:
+        <select id="alertCommodity">
+          <option value="">Select</option>
+          <option>wheat</option>
+          <option>rice</option>
+          <option>corn</option>
+          <option>soybean</option>
+          <option>cotton</option>
+          <option>sugarcane</option>
+        </select>
+      </label>
+
+      <label>Target Price:
+        <input type="number" id="alertPrice" placeholder="e.g. 2200">
+      </label>
+
+      <label>Condition:
+        <select id="alertCondition">
+          <option value="above">Above</option>
+          <option value="below">Below</option>
+        </select>
+      </label>
+
+      <label>Market:
+        <select id="alertMarket">
+          <option value="all">All</option>
+          <option value="local">Local</option>
+          <option value="mandi">Mandi</option>
+          <option value="wholesale">Wholesale</option>
+        </select>
+      </label>
+
+      <button onclick="addPriceAlert()">Create Alert</button>
+    </div>
+
+    <div id="alertList"></div>
+  </section>
+
+  <!-- 5️⃣ PROFIT CALCULATOR -->
+  <section class="section">
+    <h2><span class="icon">📊</span> Profit Calculator</h2>
+    <p class="section-subtext">
+      Quickly estimate profit based on cost, quantity and selling price.
+    </p>
+    <div class="calculator">
+      <label>Quantity (Quintals):
+        <input type="number" id="quantity">
+      </label>
+
+      <label>Cost per Quintal (₹):
+        <input type="number" id="costPerUnit">
+      </label>
+
+      <label>Selling Price per Quintal (₹):
+        <input type="number" id="sellingPrice">
+      </label>
+
+      <button onclick="calculateProfit()">Calculate Profit</button>
+
+      <div id="profitResult" class="result"></div>
+    </div>
+  </section>
+
+  <footer>
+    🌾 Farmer Market Dashboard — Designed for smarter agriculture
+  </footer>
+
+  <!-- ====== COMBINED JAVASCRIPT ====== -->
+  <script>
+    /* ============ AUTH GUARD ============ */
+    if (localStorage.getItem("loggedIn") !== "true") {
+      // comment this line if you don't have login page yet
+      // window.location = "login.html";
+    }
+
+    /* ============ SIDEBAR ============ */
+    const sidebar = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+    const menuBtn = document.getElementById("menuBtn");
+
+    menuBtn.addEventListener("click", () => {
+      sidebar.style.right = "0";
+      sidebarBackdrop.style.display = "block";
+    });
+
+    sidebarBackdrop.addEventListener("click", () => {
+      sidebar.style.right = "-260px";
+      sidebarBackdrop.style.display = "none";
+    });
+
+    /* ============ LOGOUT ============ */
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("loggedIn");
+      window.location = "login.html";
+    });
+
+    /* ============ DARK MODE ============ */
+    const darkToggle = document.getElementById("darkToggle");
+    function applyTheme() {
+      const theme = localStorage.getItem("theme") || "light";
+      document.body.className = theme;
+      darkToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+    darkToggle.addEventListener("click", () => {
+      const t = localStorage.getItem("theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", t);
+      applyTheme();
+    });
+    applyTheme();
+
+    /* ============ LANGUAGE ============ */
+    const languageSelect = document.getElementById("languageSelect");
+    languageSelect.value = localStorage.getItem("lang") || "en";
+    languageSelect.addEventListener("change", (e) => {
+      localStorage.setItem("lang", e.target.value);
+    });
+
+    /* ============ NOTIFICATIONS ============ */
+    const notifBtn = document.getElementById("notifBtn");
+    const notifPanel = document.getElementById("notifPanel");
+    const notifBadge = document.getElementById("notifBadge");
+    const notifList = document.getElementById("notifList");
+
+    const notifications = [
+      { title: "Price rise alert", text: "Wheat price up by ₹80 in Delhi Mandi.", time: "Just now" },
+      { title: "Better market found", text: "Lucknow Mandi offers ₹120 more per quintal.", time: "1 hour ago" },
+      { title: "Cost alert", text: "Transport cost high for distant markets.", time: "Yesterday" }
+    ];
+
+    notifList.innerHTML = notifications.map(n => `
+      <div class="notif-item">
+        <strong>${n.title}</strong>
+        <span>${n.text}</span><br/>
+        <small>${n.time}</small>
+      </div>
+    `).join("");
+
+    notifBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      notifPanel.classList.toggle("show");
+      notifBadge.style.display = "none";
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!notifPanel.contains(e.target) && !notifBtn.contains(e.target)) {
+        notifPanel.classList.remove("show");
+      }
+    });
+
+    /* ============ MANDI PRICES ============ */
+    const searchBtn = document.getElementById("searchBtn");
+    const commodityInput = document.getElementById("commodityInput");
+    const priceData = document.getElementById("priceData");
+
+    const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY_HERE";
+    const GEMINI_MODEL = "gemini-1.5-flash";
+
+    // Placeholder endpoint – replace with real mandi API when available
+    const API_ENDPOINT = "https://api.example.com/mandi";
+
+    async function fetchMandiPrices(commodity) {
+      priceData.innerHTML = `<tr><td colspan="6">⏳ Loading...</td></tr>`;
+
+      try {
+        // NOTE: Replace this with a real API implementation.
+        // Fake data for now:
+        const fakeData = [
+          {
+            commodity: commodity.toUpperCase(),
+            market: "Delhi Mandi",
+            state: "Delhi",
+            modal_price: 2300,
+            min_price: 2200,
+            max_price: 2400
+          },
+          {
+            commodity: commodity.toUpperCase(),
+            market: "Lucknow Mandi",
+            state: "Uttar Pradesh",
+            modal_price: 2500,
+            min_price: 2400,
+            max_price: 2600
+          }
+        ];
+
+        const data = fakeData; // replace with real data
+
+        if (!data.length) {
+          priceData.innerHTML = `<tr><td colspan="6">❌ No data found</td></tr>`;
+          return;
+        }
+
+        priceData.innerHTML = "";
+        data.forEach(item => {
+          priceData.innerHTML += `
+            <tr>
+              <td>${item.commodity}</td>
+              <td>${item.market}</td>
+              <td>${item.state}</td>
+              <td>₹${item.modal_price}</td>
+              <td>₹${item.min_price}</td>
+              <td>₹${item.max_price}</td>
+            </tr>`;
+        });
+
+      } catch (err) {
+        priceData.innerHTML = `<tr><td colspan="6">⚠️ Error fetching data</td></tr>`;
+      }
+    }
+
+    searchBtn.addEventListener("click", () => {
+      const val = commodityInput.value.trim();
+      if (val) fetchMandiPrices(val);
+    });
+
+    commodityInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const val = commodityInput.value.trim();
+        if (val) fetchMandiPrices(val);
+      }
+    });
+
+    /* ============ AI PREDICTION ============ */
+    async function predictPrice() {
+      const commodity = document.getElementById("predictInput").value.trim();
+      const market = document.getElementById("predictMarket").value.trim();
+      const out = document.getElementById("predictionResult");
+
+      if (!commodity) {
+        out.textContent = "Please enter a commodity name.";
+        return;
+      }
+
+      out.textContent = "Predicting using AI...";
+
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `You are an agricultural market expert. 
+Give a short, practical mandi price insight in 2-3 sentences for ${commodity} in ${market || "local markets"}. 
+Include approximate price range in INR and factors affecting it (supply, season, demand).`
+                }]
+              }]
+            })
+          }
+        );
+
+        const data = await response.json();
+        let text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+
+        if (!text) {
+          out.textContent = "Couldn't generate prediction. Try again.";
+        } else {
+          out.textContent = text;
+        }
+
+      } catch (err) {
+        out.textContent = "Error loading prediction.";
+      }
+    }
+
+    document.getElementById("predictBtn").addEventListener("click", predictPrice);
+
+    /* ============ MARKET COMPARISON ============ */
+    let sortBy = "price";
+    let sortOrder = "desc";
+
+    const markets = [
+      { name: "Delhi Mandi", type: "Mandi", price: 2300, distance: 20, transportCost: 200 },
+      { name: "Lucknow Mandi", type: "Mandi", price: 2500, distance: 50, transportCost: 400 },
+      { name: "Kanpur Market", type: "Local", price: 2100, distance: 10, transportCost: 100 }
+    ];
+
+    function renderComparison() {
+      const tbody = document.querySelector("#comparisonTable tbody");
+      tbody.innerHTML = "";
+
+      const sorted = [...markets].sort((a, b) => {
+        const aVal = sortBy === "price" ? a.price : a.distance;
+        const bVal = sortBy === "price" ? b.price : b.distance;
+        return sortOrder === "asc" ? aVal - bVal : bVal - aVal;
+      });
+
+      sorted.forEach(m => {
+        const net = m.price - m.transportCost;
+        tbody.innerHTML += `
+          <tr>
+            <td>${m.name}<br><small>${m.type}</small></td>
+            <td>₹${m.price}</td>
+            <td>${m.distance} km</td>
+            <td>₹${m.transportCost}</td>
+            <td>₹${net}</td>
+            <td><button style="padding:4px 10px;border-radius:6px;border:none;background:#2563eb;color:#fff;cursor:pointer;font-size:0.8rem;">Contact</button></td>
+          </tr>`;
+      });
+    }
+    renderComparison();
+
+    function sortMarkets(field) {
+      if (sortBy === field) sortOrder = sortOrder === "asc" ? "desc" : "asc";
+      else {
+        sortBy = field;
+        sortOrder = "desc";
+      }
+      renderComparison();
+    }
+
+    /* ============ PRICE ALERTS ============ */
+    const toggleAlertForm = document.getElementById("toggleAlertForm");
+    const alertForm = document.getElementById("alertForm");
+    const alertList = document.getElementById("alertList");
+    const alerts = [];
+
+    toggleAlertForm.onclick = () => alertForm.classList.toggle("hidden");
+
+    function addPriceAlert() {
+      const commodity = document.getElementById("alertCommodity").value;
+      const price = document.getElementById("alertPrice").value;
+      const condition = document.getElementById("alertCondition").value;
+      const market = document.getElementById("alertMarket").value;
+
+      if (!commodity || !price) {
+        alert("Enter commodity & target price.");
+        return;
+      }
+
+      const alertObj = {
+        id: Date.now(),
+        commodity,
+        price: Number(price),
+        condition,
+        market
+      };
+
+      alerts.push(alertObj);
+      renderAlerts();
+      alertForm.classList.add("hidden");
+    }
+
+    function renderAlerts() {
+      alertList.innerHTML = "";
+      if (alerts.length === 0) {
+        alertList.innerHTML = `<p style="font-size:0.85rem;color:#6b7280;">No alerts created yet.</p>`;
+        return;
+      }
+
+      alerts.forEach(a => {
+        const conditionText = a.condition === "above" ? "above" : "below";
+        alertList.innerHTML += `
+          <div class="alert-item">
+            <span>${a.commodity.toUpperCase()} – alert when price is <strong>${conditionText} ₹${a.price}</strong> (${a.market})</span>
+            <button onclick="removeAlert(${a.id})">🗑</button>
+          </div>`;
+      });
+    }
+    renderAlerts();
+
+    function removeAlert(id) {
+      const index = alerts.findIndex(a => a.id === id);
+      if (index !== -1) alerts.splice(index, 1);
+      renderAlerts();
+    }
+
+    /* ============ PROFIT CALCULATOR ============ */
+    function calculateProfit() {
+      const q = Number(document.getElementById("quantity").value);
+      const cost = Number(document.getElementById("costPerUnit").value);
+      const sell = Number(document.getElementById("sellingPrice").value);
+      const out = document.getElementById("profitResult");
+
+      if (!q || !cost || !sell) {
+        out.textContent = "Enter all values to calculate.";
+        return;
+      }
+
+      const profit = (sell - cost) * q;
+      const resultText = profit >= 0
+        ? `Estimated Profit: ₹${profit.toLocaleString("en-IN")}`
+        : `Estimated Loss: ₹${Math.abs(profit).toLocaleString("en-IN")}`;
+
+      out.textContent = resultText;
+    }
+  </script>
+
+</body>
+</html>

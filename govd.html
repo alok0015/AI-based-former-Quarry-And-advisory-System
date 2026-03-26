@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Govt Schemes for Farmers</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg,#e0f7fa,#fafafa);
+      min-height: 100vh;
+      padding-top: 110px;   /* space for dual-row navbar */
+      padding-bottom: 60px; /* footer */
+      color: #333;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark {
+      background: #121516;
+      color: #f5f5f5;
+    }
+
+    /* =============================
+       DUAL ROW NAVBAR
+    ============================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: #27ae60;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 20px;
+    }
+
+    .nav-top-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-subtitle {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .nav-top-right {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .nav-tools-left {
+      font-size: 0.85rem;
+      opacity: 0.95;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tools-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Notification */
+    .notif-container {
+      position: relative;
+      cursor: pointer;
+    }
+    .notif-bell {
+      font-size: 20px;
+    }
+    .notif-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #e74c3c;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .notif-panel {
+      position: absolute;
+      top: 26px;
+      right: 0;
+      width: 260px;
+      background: #fff;
+      color: #333;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      padding: 10px;
+      display: none;
+      z-index: 1200;
+    }
+    .notif-panel.show {
+      display: block;
+    }
+    .notif-panel h3 {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 4px;
+    }
+    .notif-item {
+      background: #eefcf1;
+      margin-bottom: 6px;
+      padding: 6px 8px;
+      border-left: 4px solid #27ae60;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    body.dark .notif-panel {
+      background: #1f2423;
+      color: #f5f5f5;
+    }
+    body.dark .notif-item {
+      background: #16201b;
+    }
+
+    /* Language selector */
+    .lang-select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      font-size: 0.8rem;
+    }
+
+    /* Dark toggle */
+    .dark-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      color: #27ae60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    body.dark .dark-toggle {
+      background: #1f2423;
+      color: #f5f5f5;
+    }
+
+    /* Profile + Logout */
+    .nav-icon-btn {
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .menu-btn {
+      cursor: pointer;
+      font-size: 22px;
+    }
+
+    a.nav-profile-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    /* =============================
+       SIDEBAR
+    ============================== */
+    .sidebar {
+      position: fixed;
+      right: -260px;
+      top: 0;
+      height: 100%;
+      width: 260px;
+      background: #ffffff;
+      box-shadow: -4px 0 12px rgba(0,0,0,0.3);
+      padding: 80px 20px;
+      z-index: 1300;
+      transition: right 0.35s ease;
+    }
+    .sidebar a {
+      display: block;
+      text-decoration: none;
+      padding: 10px 0;
+      color: #27ae60;
+      font-weight: 600;
+      border-radius: 6px;
+      padding-left: 6px;
+    }
+    .sidebar a:hover {
+      background: #27ae60;
+      color: #fff;
+      padding-left: 12px;
+    }
+
+    #sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      z-index: 1200;
+    }
+
+    body.dark .sidebar {
+      background: #1a1f1e;
+    }
+    body.dark .sidebar a {
+      color: #edf8f0;
+    }
+
+    /* ==========================
+       ORIGINAL HEADER (kept)
+    =========================== */
+    .header {
+      background: #27ae60;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      margin: 0 auto 10px auto;
+      width: 90%;
+      max-width: 900px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative; /* no sticky now */
+    }
+    .header h1 {
+      font-size: 24px;
+    }
+    body.dark .header {
+      background: #1f8245;
+    }
+
+    /* ==========================
+       MAIN CONTENT
+    =========================== */
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: 10px auto 20px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    body.dark .container {
+      background: #181d1c;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.7);
+    }
+
+    .search-box {
+      display: flex;
+      margin-bottom: 20px;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px 0 0 8px;
+      font-size: 16px;
+      outline: none;
+    }
+    .search-box button {
+      padding: 12px 18px;
+      border: none;
+      background: #00796b;
+      color: #fff;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .search-box button:hover {
+      background: #005f56;
+    }
+
+    body.dark .search-box input {
+      background: #222726;
+      color: #f5f5f5;
+      border-color: #444;
+    }
+    body.dark .search-box button {
+      background: #009688;
+    }
+    body.dark .search-box button:hover {
+      background: #00796b;
+    }
+
+    .scheme-list {
+      list-style: none;
+      padding: 0;
+    }
+    .scheme-card {
+      background: #f5f5f5;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      padding: 16px;
+      transition: background 0.3s;
+    }
+    .scheme-card:hover {
+      background: #e0f2f1;
+    }
+    .scheme-card h3 {
+      margin-bottom: 8px;
+      color: #27ae60;
+    }
+    .scheme-card p {
+      margin-bottom: 8px;
+      color: #333;
+      font-size: 0.9rem;
+    }
+    .scheme-card a {
+      text-decoration: none;
+      color: #0288d1;
+      font-weight: 500;
+    }
+
+    body.dark .scheme-card {
+      background: #1f2524;
+    }
+    body.dark .scheme-card:hover {
+      background: #26302f;
+    }
+    body.dark .scheme-card p {
+      color: #e0e0e0;
+    }
+    body.dark .scheme-card h3 {
+      color: #6fe29d;
+    }
+    body.dark .scheme-card a {
+      color: #4aa3ff;
+    }
+
+    .footer {
+      background: #27ae60;
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      font-size: 0.85rem;
+    }
+    body.dark .footer {
+      background: #1f8245;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      .nav-row {
+        padding: 6px 12px;
+      }
+      .nav-title {
+        font-size: 1.05rem;
+      }
+      .nav-subtitle {
+        display: none;
+      }
+      .nav-tools-left {
+        display: none;
+      }
+      .header {
+        width: 94%;
+      }
+      .container {
+        width: 94%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================
+       NAVBAR (DUAL ROW)
+  ========================== -->
+  <div class="navbar">
+    <!-- Top row: Title + subtitle -->
+    <div class="nav-row">
+      <div class="nav-top-left">
+        <div class="nav-title">
+          📜 Govt Schemes
+        </div>
+        <div class="nav-subtitle">
+          Search and explore government schemes for farmers
+        </div>
+      </div>
+      <div class="nav-top-right">
+        Farmer Dashboard · AgriInnovators
+      </div>
+    </div>
+
+    <!-- Second row: tools -->
+    <div class="nav-row">
+      <div class="nav-tools-left">
+        <span>📍</span>
+        <span id="schemeBreadcrumb">Home / Govt Schemes</span>
+      </div>
+      <div class="nav-tools-right">
+
+        <!-- Notification center -->
+        <div class="notif-container">
+          <span class="notif-bell" id="notifBell">🔔</span>
+          <span class="notif-badge" id="notifBadge">3</span>
+          <div class="notif-panel" id="notifPanel">
+            <h3>Notifications</h3>
+            <div id="notifList"></div>
+          </div>
+        </div>
+
+        <!-- Language selector -->
+        <select id="languageSelect" class="lang-select">
+          <option value="en">EN</option>
+          <option value="hi">HI</option>
+          <option value="bn">BN</option>
+          <option value="mr">MR</option>
+          <option value="pa">PA</option>
+        </select>
+
+        <!-- Dark mode -->
+        <button class="dark-toggle" id="darkToggle">🌙</button>
+
+        <!-- Profile -->
+        <a href="profile.html" class="nav-profile-link">👤</a>
+
+        <!-- Logout -->
+        <span id="logoutBtn" class="nav-icon-btn" title="Logout">⎋</span>
+
+        <!-- Sidebar menu -->
+        <span id="menuBtn" class="menu-btn">☰</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <a href="main.html">🏠 Dashboard</a>
+    <a href="chatbot.html">🤖 AI Assistant</a>
+    <a href="market.html">💰 Market Prices</a>
+    <a href="weather.html">🌦 Weather</a>
+    <a href="govd.html">🏛 Govt Schemes</a>
+    <a href="Expert.html">👨‍🌾 Expert Consultation</a>
+  </div>
+  <div id="sidebar-backdrop"></div>
+
+  <!-- ORIGINAL HEADER (kept) -->
+  <header class="header">
+    <h1>📜 Government Schemes for Farmers</h1>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="schemeInput" placeholder="Search scheme by name, description...">
+      <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+
+    <ul class="scheme-list" id="schemeList">
+      <li>Type something to see schemes.</li>
+    </ul>
+  </div>
+
+  <footer class="footer">
+    &copy; 2025 AgriSens — Scheme Directory
+  </footer>
+
+  <script>
+    /* ==========================
+       AUTH GUARD (OPTIONAL)
+    =========================== */
+    if (localStorage.getItem("loggedIn") !== "true") {
+      // Uncomment if you want to force login:
+      // window.location = "login.html";
+    }
+
+    /* ==========================
+       SIDEBAR
+    =========================== */
+    const sidebar = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+    const menuBtn = document.getElementById("menuBtn");
+
+    menuBtn.addEventListener("click", () => {
+      sidebar.style.right = "0";
+      sidebarBackdrop.style.display = "block";
+    });
+
+    sidebarBackdrop.addEventListener("click", () => {
+      sidebar.style.right = "-260px";
+      sidebarBackdrop.style.display = "none";
+    });
+
+    /* ==========================
+       LOGOUT
+    =========================== */
+    const logoutBtn = document.getElementById("logoutBtn");
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("loggedIn");
+      window.location = "login.html";
+    });
+
+    /* ==========================
+       DARK MODE
+    =========================== */
+    const darkToggle = document.getElementById("darkToggle");
+    function applyTheme() {
+      const theme = localStorage.getItem("theme") || "light";
+      document.body.className = theme;
+      darkToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+    darkToggle.addEventListener("click", () => {
+      const current = localStorage.getItem("theme") || "light";
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      applyTheme();
+    });
+    applyTheme();
+
+    /* ==========================
+       LANGUAGE SELECTOR
+    =========================== */
+    const languageSelect = document.getElementById("languageSelect");
+    languageSelect.value = localStorage.getItem("lang") || "en";
+    languageSelect.addEventListener("change", e => {
+      localStorage.setItem("lang", e.target.value);
+    });
+
+    /* ==========================
+       NOTIFICATION CENTER
+    =========================== */
+    const notifBell = document.getElementById("notifBell");
+    const notifPanel = document.getElementById("notifPanel");
+    const notifBadge = document.getElementById("notifBadge");
+    const notifList = document.getElementById("notifList");
+
+    const notifications = [
+      { text: "📝 New subsidy scheme added for small farmers.", time: "Just now" },
+      { text: "💧 Irrigation support scheme deadline extended.", time: "1 hour ago" },
+      { text: "🏦 Kisan Credit Card interest relief update.", time: "3 hours ago" }
+    ];
+
+    notifList.innerHTML = notifications.map(n => `
+      <div class="notif-item">
+        <p>${n.text}</p>
+        <small>${n.time}</small>
+      </div>
+    `).join("");
+
+    notifBell.addEventListener("click", e => {
+      e.stopPropagation();
+      notifPanel.classList.toggle("show");
+      notifBadge.style.display = "none";
+    });
+
+    document.addEventListener("click", e => {
+      if (!notifPanel.contains(e.target) && !notifBell.contains(e.target)) {
+        notifPanel.classList.remove("show");
+      }
+    });
+
+    /* ==========================
+       SCHEME SEARCH LOGIC
+    =========================== */
+    const API_ENDPOINT = "http://localhost:5000/api/schemes"; // your backend endpoint
+
+    const searchBtn = document.getElementById("searchBtn");
+    const schemeInput = document.getElementById("schemeInput");
+    const schemeList = document.getElementById("schemeList");
+
+    async function fetchSchemes(query) {
+      schemeList.innerHTML = "<li>Loading...</li>";
+      try {
+        const resp = await fetch(API_ENDPOINT + `?q=${encodeURIComponent(query)}`);
+        const data = await resp.json();
+
+        if (!data || data.length === 0) {
+          schemeList.innerHTML = `<li>No schemes found for "${query}".</li>`;
+          return;
+        }
+        schemeList.innerHTML = "";
+        data.forEach(item => {
+          const li = document.createElement("li");
+          li.classList.add("scheme-card");
+          li.innerHTML = `
+            <h3>${item.name}</h3>
+            <p><strong>Ministry:</strong> ${item.ministry || "N/A"}</p>
+            <p>${item.description || ""}</p>
+            <p><a href="${item.link || "#"}" target="_blank">More Info</a></p>
+          `;
+          schemeList.appendChild(li);
+        });
+      } catch (err) {
+        console.error("Error:", err);
+        schemeList.innerHTML = "<li>Error loading schemes.</li>";
+      }
+    }
+
+    searchBtn.addEventListener("click", () => {
+      const q = schemeInput.value.trim();
+      if (q !== "") {
+        fetchSchemes(q);
+      }
+    });
+
+    schemeInput.addEventListener("keyup", e => {
+      const q = schemeInput.value.trim();
+      if (e.key === "Enter" && q !== "") {
+        fetchSchemes(q);
+      } else if (q.length >= 3) {
+        fetchSchemes(q);
+      } else if (q.length === 0) {
+        schemeList.innerHTML = "<li>Type something to see schemes.</li>";
+      }
+    });
+  </script>
+
+</body>
+</html>

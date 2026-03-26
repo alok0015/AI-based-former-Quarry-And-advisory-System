@@ -1,0 +1,154 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #e8f5e9;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* =========================
+   CARD
+========================= */
+.auth-container {
+  width: 420px;                /* ⬅ increased to match image */
+  background: #ffffff;
+  padding: 40px 35px;
+  border-radius: 18px;         /* ⬅ smoother corners */
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+/* =========================
+   HEADING
+========================= */
+.auth-container h2 {
+  margin-bottom: 25px;
+  color: #2c7a4b;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+/* =========================
+   INPUTS
+========================= */
+.auth-container input {
+  width: 100%;
+  height: 52px;                /* ⬅ consistent input height */
+  padding: 0 15px;
+  margin-bottom: 18px;
+  border: 2px solid #2c7a4b;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+}
+
+.auth-container input::placeholder {
+  color: #7a7a7a;
+}
+
+/* =========================
+   PASSWORD + EYE
+========================= */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 45px;         /* ⬅ space for eye */
+}
+
+.eye {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  opacity: 0.75;
+}
+
+.eye:hover {
+  opacity: 1;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.auth-container button {
+  width: 100%;
+  height: 52px;
+  background: #2c7a4b;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.auth-container button:hover {
+  background: #256a40;
+}
+
+/* =========================
+   LINKS
+========================= */
+.switch,
+.forgot {
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.switch a,
+.forgot a {
+  color: #2c7a4b;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.switch a:hover,
+.forgot a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+#authMessage {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* =========================
+   FORGOT PANEL
+========================= */
+.forgot-panel {
+  position: fixed;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -35%);
+  width: 280px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+  display: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.forgot-panel button {
+  height: 44px;
+  background: #2c7a4b;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile – AgriInnovators</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body class="light">
+
+  <header class="header">
+    <div class="logo">
+      <h1>👤 My Profile</h1>
+    </div>
+    <div class="header-buttons">
+      <a href="main.html" class="login-btn">⬅ Back to Dashboard</a>
+    </div>
+  </header>
+
+  <section class="profile-section">
+    <div class="profile-card">
+      <img src="https://i.ibb.co/5GzXkwq/user.png" class="profile-photo" alt="Profile">
+
+      <h2 id="profileName">Alok Srivastav</h2>
+      <p id="profileSubtitle">Farmer | Uttar Pradesh, India</p>
+
+      <div class="profile-info">
+        <p><strong>📍 Location:</strong> <span id="profileLocation">Chuna, Uttar Pradesh</span></p>
+        <p><strong>📞 Phone:</strong> <span id="profilePhone">+91 XXXXXXXX</span></p>
+        <p><strong>🌾 Farm Size:</strong> <span id="profileFarmSize">4 Acres</span></p>
+        <p><strong>🌱 Primary Crops:</strong> <span id="profileCrops">Wheat, Rice</span></p>
+      </div>
+
+      <button class="edit-btn" id="editProfileBtn">Edit Profile</button>
+    </div>
+  </section>
+
+  <!-- EDIT POPUP -->
+  <div id="editProfilePopup" class="edit-popup">
+    <div class="edit-popup-content">
+      <h2>Edit Profile</h2>
+
+      <label>Name</label>
+      <input type="text" id="editName">
+
+      <label>Location</label>
+      <input type="text" id="editLocation">
+
+      <label>Phone</label>
+      <input type="text" id="editPhone">
+
+      <label>Farm Size (Acres)</label>
+      <input type="text" id="editFarmSize">
+
+      <label>Primary Crops</label>
+      <input type="text" id="editCrops">
+
+      <div class="edit-buttons">
+        <button id="saveProfile">Save</button>
+        <button id="cancelEdit">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="profile.js"></script>
+</body>
+</html>
