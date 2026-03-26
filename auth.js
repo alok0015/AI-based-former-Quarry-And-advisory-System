@@ -90,6 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (email === user.email && btoa(pass) === user.pass) {
         localStorage.setItem("loggedIn", "true");
+        localStorage.setItem("authToken", "demo-token"); // safeguard for auth guard
 
         msg.textContent = "Login successful! Redirecting...";
         msg.style.color = "green";

@@ -6,13 +6,13 @@
   // --------------------------------------
   function isPublicPage() {
     const pathname = window.location.pathname.toLowerCase();
-    return pathname.includes("login.html") || 
-           pathname.includes("signup.html") || 
-           pathname.includes("index.html");
+    return pathname.includes("login.html") ||
+      pathname.includes("signup.html") ||
+      pathname.includes("index.html");
   }
 
   if (!isPublicPage()) {
-    if (localStorage.getItem("loggedIn") !== "true" || !localStorage.getItem("authToken")) {
+    if (localStorage.getItem("loggedIn") !== "true") {
       window.location.href = "login.html";
     }
   }
@@ -61,6 +61,7 @@
   if (logoutBtn) {
     logoutBtn.onclick = () => {
       localStorage.removeItem("loggedIn");
+      localStorage.removeItem("authToken");
       window.location.href = "login.html";
     };
   }
@@ -233,7 +234,7 @@
     recognition = new SpeechRecognition();
     recognition.continuous = false;
     recognition.interimResults = false;
-    
+
     // Set language dynamically based on language selector
     function setVoiceLanguage() {
       const langMap = {
@@ -245,9 +246,9 @@
       const selectedLang = localStorage.getItem("lang") || "en";
       recognition.lang = langMap[selectedLang] || "en-US";
     }
-    
+
     setVoiceLanguage();
-    
+
     // Update voice language when language changes
     if (languageSelect) {
       languageSelect.addEventListener("change", setVoiceLanguage);
@@ -452,7 +453,7 @@
         <small>${n.time}</small>
       </div>
     `).join("");
-    
+
     // Update badge count dynamically
     if (notifBadge) {
       notifBadge.textContent = notifications.length;
